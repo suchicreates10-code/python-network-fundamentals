@@ -80,3 +80,23 @@ Output (typed):       cpu = 87.3     bgp_as = 65100      mtu = 9000
 
 Certifications: CCNA | CompTIA Security+ | ITIL | Cisco AITECH  
 Studying: CCNP DataCenter (350-601) | AUTOCOR (350-901)
+
+
+
+## Netmiko vs RESTCONF Comparison
+
+**Script:** `scripts/netmiko_vs_restconf.py`
+
+A Python script that pulls interface data from a live Cisco Catalyst 9000 (DevNet Sandbox) two ways — side by side.
+
+| Method | Output Type | Use Case |
+|---|---|---|
+| Netmiko | Raw CLI text | Quick one-off checks |
+| RESTCONF + YANG | Structured JSON | Automation at scale |
+
+**Key takeaway:** Same device, same data — completely different structure. RESTCONF wins when you need to loop, filter, or feed data into another system.
+
+**How to run:**
+1. Install dependencies: `pip install netmiko requests`
+2. Update credentials in the script
+3. Run: `python netmiko_vs_restconf.py`
