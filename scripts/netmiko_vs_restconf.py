@@ -33,7 +33,11 @@ def get_via_restconf():
         verify=False
     )
     data = response.json()
-    interfaces = data["ietf-interfaces:interfaces"]["interface"]
+    interfaces_data = data.get("ietf-interfaces:interfaces", {})
+    interfaces = interfaces_data.get("interface", [])
+    if not interfaces:
+        print("  No interfaces found or empty payload.")
+        return
     for intf in interfaces:
         print(f"  Name     : {intf['name']}")
         print(f"  Type     : {intf.get('type', 'N/A')}")
